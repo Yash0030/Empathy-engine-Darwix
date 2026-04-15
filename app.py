@@ -26,7 +26,7 @@ print("Model loaded.")
 
 class SynthesisRequest(BaseModel):
     text: str
-    voice: str = "en-US-JennyNeural"
+    voice: str = "en-US-AriaNeural" # Changed to Aria for more natural, conversational inflections
 
 @app.get("/")
 async def read_index():

@@ -26,38 +26,38 @@ class EmotionMapper:
         
         if emotion == "joy":
             # Joy: Fast rate, slightly higher pitch, louder
-            rate_adj = int(intensity * 30)
-            pitch_adj = int(intensity * 15)
-            volume_adj = int(intensity * 20)
+            rate_adj = int(intensity * 12)
+            pitch_adj = int(intensity * 8)
+            volume_adj = int(intensity * 15)
             
         elif emotion == "sadness":
             # Sadness: Slow rate, lower pitch, softer
-            rate_adj = -int(intensity * 30)
-            pitch_adj = -int(intensity * 15)
-            volume_adj = -int(intensity * 25)
+            rate_adj = -int(intensity * 15)
+            pitch_adj = -int(intensity * 8)
+            volume_adj = -int(intensity * 20)
             
         elif emotion == "anger":
             # Anger: Fast rate, lower/menacing pitch, significantly louder
-            rate_adj = int(intensity * 15)
-            pitch_adj = -int(intensity * 10)
-            volume_adj = int(intensity * 40)
+            rate_adj = int(intensity * 10)
+            pitch_adj = -int(intensity * 6)
+            volume_adj = int(intensity * 30)
             
         elif emotion == "fear":
             # Fear: Very fast rate, high pitch, slightly quieter
-            rate_adj = int(intensity * 25)
-            pitch_adj = int(intensity * 20)
+            rate_adj = int(intensity * 15)
+            pitch_adj = int(intensity * 10)
             volume_adj = -int(intensity * 10)
             
         elif emotion == "surprise":
             # Surprise: Faster rate, significantly higher pitch, slightly louder
             rate_adj = int(intensity * 10)
-            pitch_adj = int(intensity * 25)
+            pitch_adj = int(intensity * 12)
             volume_adj = int(intensity * 15)
             
         elif emotion == "disgust":
             # Disgust: Slower rate, lower pitch, normal volume
-            rate_adj = -int(intensity * 15)
-            pitch_adj = -int(intensity * 15)
+            rate_adj = -int(intensity * 10)
+            pitch_adj = -int(intensity * 8)
             volume_adj = 0
             
         elif emotion == "neutral":

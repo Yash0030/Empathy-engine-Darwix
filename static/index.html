@@ -3,85 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Empathy Engine - AI Voice Modulator</title>
+    <title>Empathy Engine Dashboard</title>
     <meta name="description" content="Dynamically modulate synthesized speech based on detected emotions." />
-    <!-- Modern Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+    <div class="header">
+        <h1>Empathy Engine</h1>
+        <p>Vocal Parameter Modulation System</p>
+    </div>
 
-    <main class="container">
-        <header>
-            <h1 class="gradient-text">The Empathy Engine</h1>
-            <p class="subtitle">Giving AI a Human Voice</p>
-        </header>
-
-        <section class="io-panel">
-            <div class="input-container glass-panel">
-                <label for="text-input" class="visually-hidden">Text Input</label>
-                <textarea id="text-input" placeholder="Type a sentence filled with emotion..." rows="4"></textarea>
-                
+    <main class="dashboard">
+        <!-- Input Section -->
+        <div class="card input-card reveal">
+            <div class="card-header">
+                <h2>Text Analysis</h2>
+                <span class="status-indicator">Ready</span>
+            </div>
+            <div class="card-body">
+                <textarea id="text-input" placeholder="Enter text to analyze and synthesize..." rows="5"></textarea>
                 <div class="controls">
-                    <button id="synthesize-btn" class="glow-button">
-                        <span class="btn-text">Synthesize Emotion</span>
+                    <button id="synthesize-btn" class="accent-button">
+                        <span class="btn-text">Synthesize Audio</span>
                         <div class="loader hidden"></div>
                     </button>
                 </div>
             </div>
+        </div>
 
-            <div id="results-panel" class="results-container glass-panel hidden">
-                <h2>Analysis & Output</h2>
-                
-                <div class="emotion-display">
-                    <div class="primary-emotion">
-                        <span class="label">Detected Emotion:</span>
-                        <span id="emotion-badge" class="badge">Joy</span>
+        <!-- Output Section -->
+        <div id="results-panel" class="results-grid hidden">
+            
+            <!-- Overview Card -->
+            <div class="card overview-card stagger-1">
+                <div class="card-header">
+                    <h2>Primary Emotion</h2>
+                </div>
+                <div class="card-body center-flex">
+                    <div class="emotion-focus">
+                        <span id="emotion-badge" class="large-badge">Analyzing...</span>
                     </div>
-                    <div class="intensity-bar-container">
-                        <span class="label">Intensity:</span>
+                    <div class="intensity-module">
+                        <span class="label">Confidence</span>
                         <div class="progress-track">
                             <div id="intensity-fill" class="progress-fill"></div>
                         </div>
                         <span id="intensity-val" class="val-text">0%</span>
                     </div>
                 </div>
+            </div>
 
-                <div class="prosody-params">
-                    <h3>Vocal Modifications</h3>
+            <!-- Prosody Card -->
+            <div class="card prosody-card stagger-2">
+                <div class="card-header">
+                    <h2>Prosody Modulation</h2>
+                </div>
+                <div class="card-body">
                     <div class="param-grid">
                         <div class="param-card">
+                            <span class="p-val" id="p-rate">+0%</span>
                             <span class="p-label">Rate</span>
-                            <span id="p-rate" class="p-val">+0%</span>
                         </div>
                         <div class="param-card">
+                            <span class="p-val" id="p-pitch">+0Hz</span>
                             <span class="p-label">Pitch</span>
-                            <span id="p-pitch" class="p-val">+0Hz</span>
                         </div>
                         <div class="param-card">
+                            <span class="p-val" id="p-volume">+0%</span>
                             <span class="p-label">Volume</span>
-                            <span id="p-volume" class="p-val">+0%</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="audio-player">
-                    <audio id="audio-output" controls autoplay>
-                        Your browser does not support the audio element.
-                    </audio>
+            <!-- Detailed Breakdown Card -->
+            <div class="card detailed-card stagger-3">
+                <div class="card-header">
+                    <h2>Probability Distribution</h2>
                 </div>
-                
-                <div class="granular-emotions">
-                    <h4>All Probabilities</h4>
+                <div class="card-body">
                     <div id="emotion-charts" class="chart-container">
                         <!-- Bars injected via JS -->
                     </div>
                 </div>
             </div>
-        </section>
+
+            <!-- Audio Output Card -->
+            <div class="card audio-card stagger-4">
+                <div class="card-header">
+                    <h2>Generated Audio</h2>
+                </div>
+                <div class="card-body">
+                    <audio id="audio-output" controls autoplay>
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+
+        </div>
     </main>
 
     <script src="/static/js/script.js"></script>

@@ -19,16 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Chart container
     const chartContainer = document.getElementById('emotion-charts');
 
-    const emotionColors = {
-        joy: 'var(--c-joy)',
-        sadness: 'var(--c-sadness)',
-        anger: 'var(--c-anger)',
-        fear: 'var(--c-fear)',
-        surprise: 'var(--c-surprise)',
-        disgust: 'var(--c-disgust)',
-        neutral: 'var(--c-neutral)'
-    };
-
+    // Removed individual emotion colors for minimalist aesthetic
     synthesizeBtn.addEventListener('click', async () => {
         const text = textInput.value.trim();
         if (!text) {
@@ -81,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Top Emotion & Intensity
         const topEmotion = data.emotion;
         emotionBadge.textContent = topEmotion;
-        emotionBadge.style.backgroundColor = emotionColors[topEmotion] || 'var(--c-neutral)';
+        // Removed inline background color to inherit from main css accent
         emotionBadge.style.color = '#000'; // contrast text
         
         const percent = Math.round(data.intensity * 100);
@@ -114,9 +105,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const track = document.createElement('div');
             track.className = 'chart-bar-bg';
             
+            
+            // Replaced logic to only use the single accent color
             const fill = document.createElement('div');
             fill.className = 'chart-bar-fill';
-            fill.style.backgroundColor = emotionColors[item.label] || 'var(--c-neutral)';
+            
+            // To provide a subtle distinction without adding new colors, we adjust opacity based on score
+            // Ensure min opacity of 0.3 so small bars are visible
+            fill.style.opacity = Math.max(0.3, item.score).toString();
             
             const val = document.createElement('span');
             val.className = 'val-text';
