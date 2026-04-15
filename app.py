@@ -26,7 +26,7 @@ print("Model loaded.")
 
 class SynthesisRequest(BaseModel):
     text: str
-    voice: str = "en-US-AriaNeural" # Changed to Aria for more natural, conversational inflections
+    voice: str = "en-US-AvaNeural" # Swapped to Ava (Conversational, Expressive, Caring)
 
 @app.get("/")
 async def read_index():
@@ -48,8 +48,8 @@ async def synthesize_audio(request: SynthesisRequest):
         print(f"Error classifying text: {e}")
         raise HTTPException(status_code=500, detail="Error analyzing text sentiment.")
 
-    # 2. Map Emotion to Voice Parameters
-    prosody_params = EmotionMapper.map_emotion_to_prosody(top_emotion, intensity)
+    # 2. Map Emotion to Voice Parameters and alter text natively
+    prosody_params = EmotionMapper.map_emotion_to_prosody(top_emotion, intensity, request.text.strip())
     
     # 3. Generate Speech with edge-tts
     output_filename = f"{uuid.uuid4()}.mp3"
@@ -58,7 +58,7 @@ async def synthesize_audio(request: SynthesisRequest):
     try:
          # Use edge-tts directly with prosody
          communicate = edge_tts.Communicate(
-             text=request.text.strip(),
+             text=prosody_params['text'],
              voice=request.voice,
              rate=prosody_params['rate'],
              pitch=prosody_params['pitch'],

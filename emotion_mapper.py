@@ -8,56 +8,75 @@ class EmotionMapper:
     """
     
     @staticmethod
-    def map_emotion_to_prosody(emotion: str, intensity: float) -> dict:
+    def map_emotion_to_prosody(emotion: str, intensity: float, text: str) -> dict:
         """
-        Maps an emotion and intensity to edge-tts compatible format strings.
-        e.g., rate="+20%", pitch="-10Hz", volume="+50%"
-        
-        Intensity scales from 0.0 to 1.0 (confidence score).
-        We use intensity to scale the maximum adjustment linearly or non-linearly.
+        Maps an emotion and intensity to edge-tts compatible format strings,
+        and dynamically adjusts punctuation/cadence to force conversational inflections natively.
         """
-        # Ensure intensity is between 0 and 1
         intensity = max(0.0, min(1.0, intensity))
         
-        # Baselines
-        rate_adj = 0  # percentage
-        pitch_adj = 0  # Hz
-        volume_adj = 0 # percentage
+        rate_adj = 0  
+        pitch_adj = 0 
+        volume_adj = 0 
+        
+        # We will mutate the text to add conversational qualities
+        processed_text = text.strip()
         
         if emotion == "joy":
-            # Joy: Fast rate, slightly higher pitch, louder
-            rate_adj = int(intensity * 12)
-            pitch_adj = int(intensity * 8)
+            rate_adj = int(intensity * 10)
+            pitch_adj = int(intensity * 6)
             volume_adj = int(intensity * 15)
+            # Add exclamation for high emotional boundary tone
+            if intensity > 0.6 and not processed_text.endswith("!"):
+                if processed_text.endswith("."):
+                    processed_text = processed_text[:-1] + "!"
+                else:
+                    processed_text += "!"
             
         elif emotion == "sadness":
-            # Sadness: Slow rate, lower pitch, softer
             rate_adj = -int(intensity * 15)
-            pitch_adj = -int(intensity * 8)
+            pitch_adj = -int(intensity * 5)
             volume_adj = -int(intensity * 20)
+            # Convert internal commas into ellipses for sluggish, reluctant hesitation
+            if intensity > 0.4:
+                processed_text = processed_text.replace(", ", "... ")
+                if not processed_text.endswith("..."):
+                    if processed_text.endswith("."):
+                        processed_text = processed_text[:-1] + "..."
+                    else:
+                        processed_text += "..."
             
         elif emotion == "anger":
-            # Anger: Fast rate, lower/menacing pitch, significantly louder
             rate_adj = int(intensity * 10)
             pitch_adj = -int(intensity * 6)
             volume_adj = int(intensity * 30)
+            # Add severe terminating structure
+            if intensity > 0.5 and not processed_text.endswith("!"):
+                if processed_text.endswith("."):
+                     processed_text = processed_text[:-1] + "!"
             
         elif emotion == "fear":
-            # Fear: Very fast rate, high pitch, slightly quieter
             rate_adj = int(intensity * 15)
             pitch_adj = int(intensity * 10)
             volume_adj = -int(intensity * 10)
+            # Introduce panicked stuttering cadence by chopping long spaces
+            if intensity > 0.6:
+                processed_text = processed_text.replace(", ", "... I... ")
             
         elif emotion == "surprise":
-            # Surprise: Faster rate, significantly higher pitch, slightly louder
-            rate_adj = int(intensity * 10)
+            rate_adj = int(intensity * 5)
             pitch_adj = int(intensity * 12)
             volume_adj = int(intensity * 15)
+            # Add questioning or exaggerated exclamation inflections
+            if intensity > 0.5 and not processed_text.endswith("?"):
+                if processed_text.endswith("."):
+                    processed_text = processed_text[:-1] + "?!"
+                else:
+                    processed_text += "?!"
             
         elif emotion == "disgust":
-            # Disgust: Slower rate, lower pitch, normal volume
             rate_adj = -int(intensity * 10)
-            pitch_adj = -int(intensity * 8)
+            pitch_adj = -int(intensity * 5)
             volume_adj = 0
             
         elif emotion == "neutral":
@@ -76,5 +95,6 @@ class EmotionMapper:
         return {
             "rate": f"{'+' if rate_adj >= 0 else ''}{rate_adj}%",
             "pitch": f"{'+' if pitch_adj >= 0 else ''}{pitch_adj}Hz",
-            "volume": f"{'+' if volume_adj >= 0 else ''}{volume_adj}%"
+            "volume": f"{'+' if volume_adj >= 0 else ''}{volume_adj}%",
+            "text": processed_text
         }
