@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Empathy Engine - AI Voice Modulator</title>
+    <meta name="description" content="Dynamically modulate synthesized speech based on detected emotions." />
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="container">
+        <header>
+            <h1 class="gradient-text">The Empathy Engine</h1>
+            <p class="subtitle">Giving AI a Human Voice</p>
+        </header>
+
+        <section class="io-panel">
+            <div class="input-container glass-panel">
+                <label for="text-input" class="visually-hidden">Text Input</label>
+                <textarea id="text-input" placeholder="Type a sentence filled with emotion..." rows="4"></textarea>
+                
+                <div class="controls">
+                    <button id="synthesize-btn" class="glow-button">
+                        <span class="btn-text">Synthesize Emotion</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="results-panel" class="results-container glass-panel hidden">
+                <h2>Analysis & Output</h2>
+                
+                <div class="emotion-display">
+                    <div class="primary-emotion">
+                        <span class="label">Detected Emotion:</span>
+                        <span id="emotion-badge" class="badge">Joy</span>
+                    </div>
+                    <div class="intensity-bar-container">
+                        <span class="label">Intensity:</span>
+                        <div class="progress-track">
+                            <div id="intensity-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="intensity-val" class="val-text">0%</span>
+                    </div>
+                </div>
+
+                <div class="prosody-params">
+                    <h3>Vocal Modifications</h3>
+                    <div class="param-grid">
+                        <div class="param-card">
+                            <span class="p-label">Rate</span>
+                            <span id="p-rate" class="p-val">+0%</span>
+                        </div>
+                        <div class="param-card">
+                            <span class="p-label">Pitch</span>
+                            <span id="p-pitch" class="p-val">+0Hz</span>
+                        </div>
+                        <div class="param-card">
+                            <span class="p-label">Volume</span>
+                            <span id="p-volume" class="p-val">+0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audio-player">
+                    <audio id="audio-output" controls autoplay>
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                
+                <div class="granular-emotions">
+                    <h4>All Probabilities</h4>
+                    <div id="emotion-charts" class="chart-container">
+                        <!-- Bars injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
